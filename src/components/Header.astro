@@ -1,0 +1,64 @@
+---
+---
+
+<header class="header animate-fade-in">
+	<div class="container header-container">
+		<a href="/" class="logo text-gradient">Guilavogui K.</a>
+		
+		<nav class="nav-links">
+			<a href="#about">À propos</a>
+			<a href="#experience">Parcours</a>
+			<a href="#projects">Projets</a>
+			<a href="mailto:luxjrguilavogui@gmail.com" class="btn btn-primary" style="padding: 0.5rem 1rem;">Contactez-moi</a>
+		</nav>
+	</div>
+</header>
+
+<style>
+	.header {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		z-index: 100;
+		background: rgba(10, 10, 10, 0.8);
+		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(12px);
+		border-bottom: 1px solid var(--glass-border);
+		padding: 1rem 0;
+	}
+
+	.header-container {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.logo {
+		font-size: 1.5rem;
+		font-weight: 700;
+		letter-spacing: -0.05em;
+	}
+
+	.nav-links {
+		display: flex;
+		align-items: center;
+		gap: 2rem;
+	}
+
+	.nav-links a:not(.btn) {
+		font-size: 0.9rem;
+		font-weight: 500;
+		color: var(--text-secondary);
+	}
+
+	.nav-links a:not(.btn):hover {
+		color: var(--text-primary);
+	}
+
+	@media (max-width: 768px) {
+		.nav-links {
+			display: none; /* In a real app, we'd add a hamburger menu here */
+		}
+	}
+</style>

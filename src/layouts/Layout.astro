@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = "Professional Portfolio" } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+	</head>
+	<body>
+		<div class="background-effects">
+			<div class="blob blob-1"></div>
+			<div class="blob blob-2"></div>
+		</div>
+		<slot />
+	</body>
+</html>
+
+<style>
+	.background-effects {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100vw;
+		height: 100vh;
+		z-index: -1;
+		overflow: hidden;
+		pointer-events: none;
+	}
+
+	.blob {
+		position: absolute;
+		border-radius: 50%;
+		filter: blur(80px);
+		opacity: 0.5;
+	}
+
+	.blob-1 {
+		top: -10%;
+		left: -10%;
+		width: 50vw;
+		height: 50vw;
+		background: radial-gradient(circle, rgba(109,40,217,0.3) 0%, rgba(0,0,0,0) 70%);
+		animation: float 15s ease-in-out infinite alternate;
+	}
+
+	.blob-2 {
+		bottom: -10%;
+		right: -10%;
+		width: 60vw;
+		height: 60vw;
+		background: radial-gradient(circle, rgba(30,58,138,0.2) 0%, rgba(0,0,0,0) 70%);
+		animation: float 20s ease-in-out infinite alternate-reverse;
+	}
+
+	@keyframes float {
+		0% { transform: translate(0, 0) scale(1); }
+		100% { transform: translate(5%, 5%) scale(1.1); }
+	}
+</style>
